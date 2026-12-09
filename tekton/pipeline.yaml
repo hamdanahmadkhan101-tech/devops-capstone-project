@@ -1,9 +1,9 @@
 #
-# This pipeline needs the following tasks from Tekton Catalog
+# This pipeline needs the following tasks from Tekton Catalog / OpenShift ClusterTasks
 #   - git-clone
 #   - flake8
-#   - buildah
-#   - openshift-client
+#   - buildah (ClusterTask)
+#   - openshift-client (ClusterTask)
 #
 ---
 apiVersion: tekton.dev/v1beta1
@@ -74,6 +74,7 @@ spec:
           workspace: pipeline-workspace
       taskRef:
         name: buildah
+        kind: ClusterTask
       params:
         - name: IMAGE
           value: $(params.build-image)
@@ -87,6 +88,7 @@ spec:
           workspace: pipeline-workspace
       taskRef:
         name: openshift-client
+        kind: ClusterTask
       params:
         - name: SCRIPT
           value: |
